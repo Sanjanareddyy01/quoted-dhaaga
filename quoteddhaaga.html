@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Quoted Dhaaga – Brand Strategy Pitch</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --cream: #ede8dc;
+    --ink: #1a1a1a;
+    --accent: #c8402a;
+    --accent2: #e8b84b;
+    --muted: #7a7265;
+    --card-bg: #f0ebe0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    color: var(--accent2);
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(245,240,232,0.5); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* ── SLIDE BASE ── */
+  .slide {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 80px 80px;
+    position: relative; overflow: hidden;
+  }
+  .slide-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 3px; color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  /* ── SLIDE 1 – COVER ── */
+  #cover {
+    background: var(--black);
+    align-items: flex-start;
+    justify-content: center;
+  }
+  #cover::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,64,42,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #cover::after {
+    content: '';
+    position: absolute; bottom: -80px; left: 60px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(232,184,75,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cover-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 4px; color: var(--accent);
+    text-transform: uppercase; margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .cover-headline {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(5rem, 12vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--white);
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .cover-headline span { color: var(--accent2); }
+  .cover-sub {
+    margin-top: 32px;
+    font-size: 1rem; color: rgba(245,240,232,0.55);
+    max-width: 480px; line-height: 1.7;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .cover-pill {
+    display: inline-block; margin-top: 40px;
+    background: var(--accent); color: var(--white);
+    font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    padding: 10px 24px; border-radius: 2px;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  /* ── SLIDE 2 – BRAND READ ── */
+  #brand-read { background: var(--cream); color: var(--ink); }
+  #brand-read .slide-num { color: var(--muted); }
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: 2px; line-height: 1;
+    margin-bottom: 48px;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .brand-card {
+    background: white; border-radius: 4px; padding: 32px;
+    border-top: 4px solid var(--accent);
+  }
+  .brand-card.good { border-top-color: #3a7a4a; }
+  .brand-card h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 20px;
+  }
+  .brand-card p {
+    font-size: 0.95rem; line-height: 1.75; color: #333;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag {
+    background: var(--cream); border: 1px solid #ddd;
+    font-size: 0.72rem; padding: 5px 12px; border-radius: 2px;
+    letter-spacing: 1px; color: #555;
+  }
+
+  /* ── SLIDE 3 – AUDIENCE ── */
+  #audience { background: var(--black); }
+  .persona-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 8px; }
+  .persona {
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 4px;
+    padding: 32px 28px;
+    background: rgba(255,255,255,0.03);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .persona:hover { border-color: var(--accent2); transform: translateY(-4px); }
+  .persona-emoji { font-size: 2.2rem; margin-bottom: 16px; }
+  .persona-name {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.6rem; letter-spacing: 2px; color: var(--accent2);
+    margin-bottom: 8px;
+  }
+  .persona-age {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 2px; color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .persona p { font-size: 0.88rem; color: rgba(245,240,232,0.65); line-height: 1.7; }
+  .persona-quote {
+    margin-top: 16px; padding: 12px 16px;
+    border-left: 3px solid var(--accent);
+    font-style: italic; font-size: 0.85rem;
+    color: rgba(245,240,232,0.8);
+    background: rgba(200,64,42,0.07);
+  }
+
+  /* ── SLIDE 4 – QUOTES ── */
+  #quotes-slide { background: var(--ink); }
+  .quotes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 8px; }
+  .quote-card {
+    padding: 28px 24px; border-radius: 4px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    position: relative; overflow: hidden;
+    transition: transform 0.25s;
+  }
+  .quote-card:hover { transform: scale(1.02); }
+  .quote-card::before {
+    content: '"';
+    position: absolute; top: -10px; right: 16px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 8rem; color: rgba(255,255,255,0.04);
+    line-height: 1;
+  }
+  .qcat {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .qcat.sarcasm { color: var(--accent); }
+  .qcat.hustle { color: var(--accent2); }
+  .qcat.heartbreak { color: #9b7fb6; }
+  .qcat.humor { color: #5eb88a; }
+  .qcat.identity { color: #6ab4d4; }
+  .quote-text {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.5rem; letter-spacing: 1.5px;
+    line-height: 1.2; color: var(--white);
+  }
+
+  /* ── SLIDE 5 – CONTENT STRATEGY ── */
+  #content { background: var(--cream); color: var(--ink); }
+  .content-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .content-card {
+    background: white; border-radius: 4px;
+    overflow: hidden;
+  }
+  .content-header {
+    padding: 20px 24px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.3rem; letter-spacing: 2px;
+    color: white;
+  }
+  .content-header.c1 { background: var(--accent); }
+  .content-header.c2 { background: var(--ink); }
+  .content-header.c3 { background: #3a7a4a; }
+  .content-body { padding: 24px; }
+  .content-body p { font-size: 0.88rem; line-height: 1.7; color: #444; margin-bottom: 12px; }
+  .content-body .example {
+    background: var(--cream); border-radius: 2px;
+    padding: 10px 14px; font-size: 0.82rem;
+    color: #555; font-style: italic;
+    border-left: 3px solid var(--accent);
+  }
+
+  /* ── SLIDE 6 – PROBLEM ── */
+  #problem { background: var(--black); }
+  .problem-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .problem-box {
+    border: 1px solid rgba(200,64,42,0.4); border-radius: 4px; padding: 36px;
+    background: rgba(200,64,42,0.06);
+  }
+  .problem-box h3 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.8rem; color: var(--accent);
+    letter-spacing: 2px; margin-bottom: 16px;
+  }
+  .problem-box p { font-size: 0.92rem; color: rgba(245,240,232,0.7); line-height: 1.75; }
+  .solution-box {
+    border: 1px solid rgba(232,184,75,0.4); border-radius: 4px; padding: 36px;
+    background: rgba(232,184,75,0.05);
+  }
+  .solution-box h3 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.8rem; color: var(--accent2);
+    letter-spacing: 2px; margin-bottom: 16px;
+  }
+  .solution-box p { font-size: 0.92rem; color: rgba(245,240,232,0.7); line-height: 1.75; }
+  .solution-steps { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .step {
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .step-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem; color: var(--accent2);
+    background: rgba(232,184,75,0.1);
+    padding: 4px 8px; border-radius: 2px; flex-shrink: 0; margin-top: 2px;
+  }
+  .step p { font-size: 0.88rem; color: rgba(245,240,232,0.65); line-height: 1.65; }
+
+  /* ── SLIDE 7 – WHY ME ── */
+  #why-me {
+    background: var(--ink);
+    align-items: center; text-align: center;
+  }
+  .why-quote {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.05; letter-spacing: 2px;
+    max-width: 900px;
+    color: var(--white);
+  }
+  .why-quote span { color: var(--accent2); }
+  .why-sub {
+    margin-top: 32px; max-width: 560px; font-size: 1rem;
+    color: rgba(245,240,232,0.55); line-height: 1.8;
+  }
+  .why-traits {
+    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    margin-top: 40px;
+  }
+  .trait {
+    padding: 10px 20px; border: 1px solid rgba(255,255,255,0.15);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(245,240,232,0.6);
+    border-radius: 2px;
+    transition: all 0.25s;
+  }
+  .trait:hover {
+    border-color: var(--accent2); color: var(--accent2);
+    background: rgba(232,184,75,0.07);
+  }
+  .cta-block { margin-top: 52px; }
+  .cta-btn {
+    display: inline-block;
+    background: var(--accent); color: white;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.2rem; letter-spacing: 3px;
+    padding: 16px 48px; border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .cta-btn:hover { background: #a8321e; transform: scale(1.04); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 48px; height: 3px;
+    background: var(--accent);
+    margin-bottom: 32px;
+  }
+  .divider.gold { background: var(--accent2); }
+
+  /* ── PROGRESS ── */
+  .progress {
+    position: fixed; bottom: 0; left: 0; height: 3px;
+    background: var(--accent2); z-index: 200;
+    transition: width 0.15s;
+  }
+
+  @media (max-width: 900px) {
+    .slide { padding: 100px 28px 60px; }
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .two-col, .persona-grid, .quotes-grid, .content-grid, .problem-layout { grid-template-columns: 1fr; }
+    .cover-headline { font-size: 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav>
+  <div class="nav-logo">QD × Strategy</div>
+  <div class="nav-links">
+    <a href="#cover">Cover</a>
+    <a href="#brand-read">Brand Read</a>
+    <a href="#audience">Audience</a>
+    <a href="#quotes-slide">Quotes</a>
+    <a href="#content">Content</a>
+    <a href="#problem">Gap Fix</a>
+    <a href="#why-me">Why Me</a>
+  </div>
+</nav>
+
+<!-- ── SLIDE 1: COVER ── -->
+<section class="slide" id="cover">
+  <div class="cover-tag">Brand Strategist Intern · Application</div>
+  <h1 class="cover-headline">
+    QUOTED<br/><span>DHAAGA</span><br/>× ME.
+  </h1>
+  <p class="cover-sub">
+    A brand strategy pitch from someone who actually gets what you're building —
+    not just the T-shirts, but the emotion behind them.
+  </p>
+  <span class="cover-pill">Let's grow this together ↓</span>
+</section>
+
+<!-- ── SLIDE 2: BRAND READ ── -->
+<section class="slide" id="brand-read">
+  <div class="slide-num reveal">02 / 07 — BRAND READ</div>
+  <h2 class="section-title reveal">As a Brand Strategiest<br/>Here's what I see.</h2>
+  <div class="two-col">
+    <div class="brand-card good reveal">
+      <h3>✦ What's working</h3>
+      <p>
+        The product-emotion link is razor sharp. "404 Motivation Not Found," "Adulting Not Recommended," "Sabr" — these aren't just tees, they're personality statements. The customisation offering is a genuine differentiator. Free shipping + DTF printing builds trust. The vibe is clear: <strong>unapologetic, relatable, real.</strong>
+      </p>
+      <div class="tag-row">
+        <span class="tag">Quote-first identity</span>
+        <span class="tag">Customisation edge</span>
+        <span class="tag">Strong community feel</span>
+      </div>
+    </div>
+    <div class="brand-card reveal">
+      <h3>⚡ Where the gap is</h3>
+      <p>
+        The product speaks louder than the brand's digital presence. The Instagram and YouTube channels have potential that isn't fully activated yet — content strategy, community rituals, and a consistent content calendar could push this from a cool D2C brand to a <strong>cult favourite</strong>.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Content cadence</span>
+        <span class="tag">Community building</span>
+        <span class="tag">Brand voice on social</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SLIDE 3: AUDIENCE ── -->
+<section class="slide" id="audience">
+  <div class="slide-num reveal">03 / 07 — WHO'S WEARING THIS</div>
+  <h2 class="section-title reveal">The Quoted Dhaaga <span style="color:var(--accent2)">tribe</span>.</h2>
+  <div class="persona-grid">
+    <div class="persona reveal">
+      <div class="persona-emoji">☕</div>
+      <div class="persona-name">The Overthinker</div>
+      <div class="persona-age">18 – 24 · College student</div>
+      <p>Journals at 2am, has opinions about everything, communicates through memes and playlists. Dressing is a mood board.</p>
+      <div class="persona-quote">"404 Motivation Not Found" is literally my personality.</div>
+    </div>
+    <div class="persona reveal">
+      <div class="persona-emoji">🔥</div>
+      <div class="persona-name">The Quiet Hustler</div>
+      <div class="persona-age">22 – 28 · Early career</div>
+      <p>Working hard but not bragging about it. Wants clothes that signal ambition without being loud. Believes in consistency.</p>
+      <div class="persona-quote">The Consistent Club tee? That's my whole identity.</div>
+    </div>
+    <div class="persona reveal">
+      <div class="persona-emoji">🌙</div>
+      <div class="persona-name">The Feeler</div>
+      <div class="persona-age">20 – 26 · Any profession</div>
+      <p>Wears emotion on their sleeve — literally. Buys the Sabr hoodie not just for comfort but because it says what they can't.</p>
+      <div class="persona-quote">I don't need to explain myself. My hoodie does it.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SLIDE 4: QUOTE IDEAS ── -->
+<section class="slide" id="quotes-slide">
+  <div class="slide-num reveal">04 / 07 — ORIGINAL QUOTE IDEAS</div>
+  <h2 class="section-title reveal">10 quotes. <span style="color:var(--accent2)">Your next drops.</span></h2>
+  <div class="quotes-grid">
+    <div class="quote-card reveal">
+      <div class="qcat sarcasm">Sarcasm</div>
+      <div class="quote-text">PROFESSIONALLY UNBOTHERED</div>
+    </div>
+    <div class="quote-card reveal">
+      <div class="qcat hustle">Hustle</div>
+      <div class="quote-text">STILL BUILDING. DON'T DISTURB.</div>
+    </div>
+    <div class="quote-card reveal">
+      <div class="qcat heartbreak">Heartbreak</div>
+      <div class="quote-text">HEALED, NOT FIXED.</div>
+    </div>
+    <div class="quote-card reveal">
+      <div class="qcat humor">Humor</div>
+      <div class="quote-text">NAP NOW. GRIND LATER. MAYBE.</div>
+    </div>
+    <div class="quote-card reveal">
+      <div class="qcat identity">Identity</div>
+      <div class="quote-text">MAIN CHARACTER. NO AUDITIONS.</div>
+    </div>
+    <div class="quote-card reveal">
+      <div class="qcat sarcasm">Sarcasm</div>
+      <div class="quote-text">MY THERAPIST KNOWS EVERYTHING.</div>
+    </div>
+    <div class="quote-card reveal">
+      <div class="qcat hustle">Hustle</div>
+      <div class="quote-text">SLOW BURN. FOREVER FLAME.</div>
+    </div>
+    <div class="quote-card reveal">
+      <div class="qcat humor">Humor</div>
+      <div class="quote-text">WINGING IT PROFESSIONALLY</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SLIDE 5: CONTENT STRATEGY ── -->
+<section class="slide" id="content">
+  <div class="slide-num reveal" style="color:var(--muted)">05 / 07 — CONTENT STRATEGY</div>
+  <h2 class="section-title reveal">3 ideas to make the<br/><span style="color:var(--accent)">feed unforgettable</span>.</h2>
+  <div class="content-grid">
+    <div class="content-card reveal">
+      <div class="content-header c1">The "Wear Your Mood" Series</div>
+      <div class="content-body">
+        <p>A weekly Instagram reel format: one emotion, one quote, one outfit. 15 seconds. No voiceover. Just the vibe. Could become Quoted Dhaaga's signature weekly ritual.</p>
+        <div class="example">Monday drop: "It's giving Sabr energy today." → Reel of someone in the Sabr hoodie doing their morning routine.</div>
+      </div>
+    </div>
+    <div class="content-card reveal">
+      <div class="content-header c2">The "Quote That Found Me" UGC Campaign</div>
+      <div class="content-body">
+        <p>Ask customers to share a reel/story explaining which QD quote found them at the right moment. Reshare the best ones. Turns buyers into storytellers — and the brand into a community.</p>
+        <div class="example">Prompt: "Which Quoted Dhaaga quote felt like it was written for you? Show us." #QuotedDhaagaStory</div>
+      </div>
+    </div>
+    <div class="content-card reveal">
+      <div class="content-header c3">The "Design It Before We Do" Poll Series</div>
+      <div class="content-body">
+        <p>Post 2 unreleased quote options on Stories every week. Let followers vote on which gets made. Creates hype, drives pre-engagement, and makes the audience feel like co-creators.</p>
+        <div class="example">Poll: "Next drop should be — A) 'Professionally Unbothered' or B) 'Winging It Professionally'?"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SLIDE 6: PROBLEM + SOLUTION ── -->
+<section class="slide" id="problem">
+  <div class="slide-num reveal">06 / 07 — THE GAP I SPOTTED</div>
+  <h2 class="section-title reveal">One real problem.<br/><span style="color:var(--accent2)">One concrete fix.</span></h2>
+  <div class="problem-layout">
+    <div class="problem-box reveal">
+      <h3>The Problem</h3>
+      <p>
+        Quoted Dhaaga's brand voice on social doesn't fully match the energy of the product. The clothing is bold, emotionally charged, and opinionated — but the social presence is still warming up. Right now, a first-time visitor to the Instagram might not immediately feel the same punch they get when they see "404 MOTIVATION NOT FOUND" on a tee.
+      </p>
+      <p style="margin-top:16px;">
+        The brand has a personality. The content just needs to match it.
+      </p>
+    </div>
+    <div class="solution-box reveal">
+      <h3>The Fix</h3>
+      <p>Build a <strong>Brand Voice Document</strong> — a simple internal guide for how Quoted Dhaaga sounds, responds, captions, and shows up online.</p>
+      <div class="solution-steps">
+        <div class="step">
+          <span class="step-num">01</span>
+          <p>Define 3 tone pillars: Witty, Real, Unapologetic. Every caption, story, and comment filters through these.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <p>Create a caption formula for product drops: emotion hook → quote reveal → CTA. Consistent, punchy, on-brand.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <p>Set a content calendar: 3 posts/week minimum. Monday vibes, Wednesday drop/poll, Friday UGC repost.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SLIDE 7: WHY ME ── -->
+<section class="slide" id="why-me">
+  <div class="slide-num reveal" style="text-align:center">07 / 07 — WHY ME</div>
+  <h2 class="why-quote reveal">
+    I don't just<br/><span>wear</span> the vibe —<br/>I can <span>build</span> it.
+  </h2>
+  <p class="why-sub reveal">
+    I'm not here for a certificate line on my resume. I'm here because Quoted Dhaaga is doing something real — clothing that actually speaks — and I want to be part of making it louder. I think in content, feel in quotes, and work best when there's something worth building.
+  </p>
+  <div class="why-traits reveal">
+    <span class="trait">Creative thinker</span>
+    <span class="trait">Brand-obsessed</span>
+    <span class="trait">Runs on chai + ideas</span>
+    <span class="trait">Works from anywhere</span>
+    <span class="trait">Unapologetically me</span>
+  </div>
+  <div class="cta-block reveal">
+    <a class="cta-btn" href="mailto:hello@quoteddhaaga.com">Let's build this ↗</a>
+  </div>
+</section>
+
+<script>
+  // Scroll progress
+  const prog = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    prog.style.width = pct + '%';
+  });
+
+  // Intersection observer for reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
